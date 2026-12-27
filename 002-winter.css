@@ -1,0 +1,114 @@
+#west-forum-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: .82;
+}
+.west-snow-panel { position: relative; }
+.west-panel-snow {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: -1px;
+  right: -1px;
+  height: 28px;
+  pointer-events: none;
+  border-radius: 6px 6px 0 0;
+  background: url('011-snowbank.svg') left top / 600px 28px repeat-x;
+}
+.west-snow-panel:nth-of-type(2n) > .west-panel-snow { background-position-x: -175px; }
+.west-snow-panel:nth-of-type(3n) > .west-panel-snow { background-position-x: -360px; }
+.avatar.west-holiday-avatar { position: relative; overflow: visible; }
+.avatar.west-holiday-avatar > img,
+.avatar.west-holiday-avatar > span[role="img"] { border-radius: inherit; }
+.avatar > .west-avatar-frame {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  border-radius: inherit;
+  background: conic-gradient(from 20deg, #ed3d4e, #ffdf84 12%, #149b69 25%, #a5e5bc 34%, #ed3d4e 46%, #ffe9a0 58%, #149b69 72%, #fff1bd 86%, #ed3d4e);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  animation: west-holiday-lights 3.6s ease-in-out infinite;
+}
+.avatar > .west-avatar-year {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  left: 50%;
+  top: -11px;
+  bottom: auto;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 100%;
+  height: 20px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: url('012-horns.svg') center / 100% 100% no-repeat;
+  color: #fff3c6;
+  font-family: Arial, sans-serif;
+  font-size: 7px;
+  font-weight: 800;
+  font-style: normal;
+  line-height: 28px;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow: none;
+}
+.avatar .west-avatar-year > .west-avatar-digits {
+  position: static;
+  display: inline;
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  line-height: inherit;
+  animation: west-holiday-year .6s steps(1, end) infinite;
+}
+.avatar--xxs > .west-avatar-year { font-size: 5px; line-height: 19px; height: 14px; top: -8px; }
+.avatar--s > .west-avatar-year { font-size: 8px; line-height: 33px; height: 24px; top: -13px; }
+.avatar--m > .west-avatar-year { font-size: 11px; line-height: 50px; height: 36px; top: -20px; }
+.avatar--l > .west-avatar-year, .avatar--o > .west-avatar-year { font-size: 14px; line-height: 61px; height: 44px; top: -24px; }
+.avatar--m > .west-avatar-frame, .avatar--l > .west-avatar-frame, .avatar--o > .west-avatar-frame { padding: 3px; }
+@keyframes west-holiday-lights {
+  0%, 100% { opacity: 1; filter: brightness(1.15) saturate(1.1); }
+  50% { opacity: .65; filter: brightness(.85) saturate(.85) hue-rotate(28deg); }
+}
+@keyframes west-holiday-year {
+  0%, 100% { opacity: 1; color: #fffef4; text-shadow: 0 0 4px #fff, 0 0 2px #fff; }
+  50% { opacity: 1; color: #ffd05b; text-shadow: 0 0 4px #ffb72d, 0 0 2px #ffe6a1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar > .west-avatar-frame { animation: none; }
+  .avatar .west-avatar-year > .west-avatar-digits { animation-duration: .6s; }
+}
+.west-brand img.west-winter-brand {
+  object-fit: contain;
+  width: 64px;
+  height: 64px;
+  max-height: none;
+}
+@media (max-width: 650px) {
+  #west-forum-snow { opacity: .66; }
+  .west-panel-snow { height: 22px; top: -8px; background-size: 480px 22px; }
+  .west-brand img.west-winter-brand { width: 52px; height: 52px; }
+}
+@media print {
+  #west-forum-snow, .west-panel-snow, .west-avatar-frame, .west-avatar-year { display: none !important; }
+}

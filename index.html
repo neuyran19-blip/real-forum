@@ -1,0 +1,3106 @@
+<!DOCTYPE html><html id="XF" lang="ru-RU" dir="LTR" data-app="public" data-template="forum_list" data-container-key="" data-content-key="" data-logged-in="false" class="template-forum_list has-js" data-run-jobs=""><head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+	
+	
+	
+
+	<title>Real Forum | Форум</title>
+
+	
+	
+		<meta name="theme-color" content="#0584fa">
+	
+
+	<meta name="apple-mobile-web-app-title" content="Real Forum | Форум">
+	
+		<link rel="apple-touch-icon" href="assets/logo-bear.png">
+	
+	
+	
+		
+	
+		
+	
+
+	
+		
+	
+	
+	<meta property="og:site_name" content="Real Forum | Форум">
+
+
+	
+	
+		
+	
+	
+	<meta property="og:type" content="website">
+
+
+	
+	
+		
+	
+	
+	
+		<meta property="og:title" content="Real Forum | Форум">
+		<meta property="twitter:title" content="Real Forum | Форум">
+	
+
+
+	
+	
+	
+		
+	
+	
+	
+
+
+	
+	
+		
+	
+	
+	
+		<meta property="og:image" content="assets/logo-bear.png">
+		<meta property="twitter:image" content="assets/logo-bear.png">
+		<meta property="twitter:card" content="summary">
+	
+
+
+	
+
+	
+	
+
+	
+
+
+	<link rel="preload" href="assets/017-fa-regular-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+	<link rel="preload" href="assets/019-fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+<link rel="preload" href="assets/021-fa-brands-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="assets/000-forum.css">
+	
+	
+		<link rel="preconnect" href="https://fonts.gstatic.com">
+		<link href="assets/poppins.css" rel="stylesheet">
+	
+
+	<link rel="stylesheet" href="assets/005-forum.css">
+<style>
+
+.forum-stats-widget-fox {
+  background: @xf-contentBg;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 0;
+}
+
+.forum-stats-widget-fox .forum-stats-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.forum-stats-widget-fox .forum-stats-card {
+  flex: 1 1 22%;
+  min-width: 120px;
+  background: darken(@xf-contentBg, 4%);
+  border-radius: @xf-borderRadiusMedium;
+  overflow: hidden;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2px 5px fade(@xf-borderColor, 15%);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forum-stats-widget-fox .forum-stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px fade(@xf-borderColor, 25%);
+}
+
+.forum-stats-widget-fox .forum-stats-card .forum-stats-icon-wrapper {
+  background: @xf-paletteAccent1;
+  width: 100%;
+  display: flex;
+  margin-left: 10px;
+  margin-right: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.forum-stats-widget-fox .forum-stats-card .forum-stats-icon-wrapper i {
+  color: contrast(@xf-paletteAccent1);
+  font-size: 18px;
+}
+
+.forum-stats-widget-fox .forum-stats-card .forum-stats-number {
+  color: @xf-textColorEmphasized;
+  font-size: @xf-fontSizeLarger;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: @xf-paddingSmall;
+}
+
+.forum-stats-widget-fox .forum-stats-card .forum-stats-label {
+  color: @xf-textColorMuted;
+  font-size: @xf-fontSizeSmall;
+  margin: 4px 0 @xf-paddingSmall 0;
+}
+
+/* Мобильная адаптация */
+@media (max-width: 600px) {
+  .forum-stats-widget-fox {
+    padding: 8px;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-cards {
+    gap: 8px;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-card {
+    flex: 1 1 48%;
+    min-width: auto;
+    margin-bottom: 10px;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-card .forum-stats-icon-wrapper {
+    margin-left: 5px;
+    margin-right: 5px;
+    padding: 8px;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-card .forum-stats-icon-wrapper i {
+    font-size: 16px;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-card .forum-stats-number {
+    font-size: @xf-fontSizeLarge;
+  }
+  
+  .forum-stats-widget-fox .forum-stats-card .forum-stats-label {
+    font-size: @xf-fontSizeSmall;
+  }
+}
+
+@media (max-width: 380px) {
+  .forum-stats-widget-fox .forum-stats-card {
+    flex: 1 1 100%;
+    min-width: auto;
+  }
+}
+
+</style>
+
+	
+		
+	
+
+
+	
+		<link rel="icon" type="image/png" href="assets/logo-bear.png" sizes="32x32">
+	
+	
+<link rel="stylesheet" href="assets/002-winter.css"><link rel="stylesheet" href="forum-local.css"><script src="forum-sections.js" defer=""></script><script src="forum-local.js" defer=""></script><script src="assets/003-winter.js" defer=""></script><link rel="stylesheet" href="forum-app.css?v=a7364d8707b7"><script src="forum-app.js?v=a7364d8707b7" defer=""></script></head>
+<body data-template="forum_list">
+
+<div class="p-pageWrapper" id="top">
+	
+
+
+
+
+
+<div class="p-sideNav">
+
+	<nav class="p-nav">
+		<button type="button" class="button--plain p-nav-menuTrigger button" data-xf-click="off-canvas" data-menu=".js-headerOffCanvasMenu" tabindex="0" aria-label="Меню"><span class="button-text">
+			<i aria-hidden="true"></i>
+		</span></button>
+
+		
+			<div class="p-header-logo p-header-logo--image">
+				<a href="index.html">
+					<span class="west-brand"><img src="assets/logo-bear.png" width="56" height="56" alt="Real Forum"><span class="west-brand-copy"><strong>REAL<span>FORUM</span></strong><small>ФОРУМ ПРОЕКТА</small></span></span>
+				</a>
+			</div>
+		
+
+		
+
+		<div class="p-nav-opposite">
+			<div class="p-navgroup p-account p-navgroup--guest">
+				
+					
+						<a href="login.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--logIn">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">Вход</span>
+						</a>
+					
+					<div class="menu menu--structural menu--medium" data-menu="menu" data-nav-id="userLogin" aria-hidden="true" data-href="/index.php?login/"></div>
+					
+						<a href="register.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--register">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">Регистрация</span>
+						</a>
+					
+				
+			</div>
+
+			<div class="p-navgroup p-discovery">
+				<a href="new.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew" aria-label="Что нового?" title="Что нового?">
+					<i aria-hidden="true"></i>
+					<span class="p-navgroup-linkText">Что нового?</span>
+				</a>
+
+				
+					<a href="search.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--search" data-xf-key="/" aria-label="Поиск" aria-expanded="false" aria-haspopup="true" title="Поиск">
+						<i aria-hidden="true"></i>
+						<span class="p-navgroup-linkText">Поиск</span>
+					</a>
+					<div class="menu menu--structural menu--wide" data-menu="menu" aria-hidden="true">
+						<form action="#" class="menu-content">
+
+							<h3 class="menu-header">Поиск</h3>
+							
+							<div class="menu-row">
+								
+									<input type="text" class="input" name="keywords" placeholder="Поиск..." aria-label="Поиск" data-menu-autofocus="true" autocomplete="off">
+								
+							</div>
+
+							
+							<div class="menu-row">
+								<label class="iconic"><input type="checkbox" name="c[title_only]" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Искать только в заголовках</span></label>
+
+							</div>
+							
+							<div class="menu-row">
+								<div class="inputGroup">
+									<span class="inputGroup-text" id="ctrl_search_menu_by_member">От:</span>
+									<input type="text" class="input" name="c[users]" data-xf-init="auto-complete" placeholder="Пользователь" aria-labelledby="ctrl_search_menu_by_member" autocomplete="off">
+								</div>
+							</div>
+							<div class="menu-footer">
+								<span class="menu-footer-controls">
+									<button type="submit" class="button--primary button button--icon button--icon--search"><span class="button-text">Поиск</span></button>
+									<a href="search.html" class="button"><span class="button-text">Расширенный поиск...</span></a>
+								</span>
+							</div>
+
+							
+						</form>
+					</div>
+				
+			</div>
+		</div>
+		
+		
+				
+
+				
+					<div class="p-search">
+						
+							<form action="#">
+								<div class="p-search-container">
+									<input type="text" class="input input--search" name="keywords" placeholder="Поиск..." aria-label="Поиск" data-menu-autofocus="true" autocomplete="off">
+									<div class="p-search-icon"><i class="fa--xf far fa-search" aria-hidden="true"></i></div>
+								</div>
+
+								<div class="p-search-menu">
+									<div class="menu-content">
+										
+										
+										<div class="menu-row">
+											<label class="iconic"><input type="checkbox" name="c[title_only]" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Искать только в заголовках</span></label>
+
+										</div>
+										
+										<div class="menu-row">
+											<div class="inputGroup">
+												<span class="inputGroup-text" id="ctrl_search_menu_by_member">От:</span>
+												<input type="text" class="input" name="c[users]" data-xf-init="auto-complete" placeholder="Пользователь" aria-labelledby="ctrl_search_menu_by_member" autocomplete="off">
+											</div>
+										</div>
+										<div class="menu-footer">
+											<span class="menu-footer-controls">
+												<button type="submit" class="button--primary button button--icon button--icon--search"><span class="button-text">Поиск</span></button>
+												<a href="search.html" class="button"><span class="button-text">Расширенный поиск...</span></a>
+											</span>
+										</div>
+									</div>
+
+								</div>
+
+								
+
+							</form>
+						
+
+					</div>
+				
+			
+
+		<h2 class="p-sideNav--title">Навигация</h2>
+		<ul class="p-nav-list js-offCanvasNavSource">
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="index.html" class="p-navEl-link " data-nav-id="home">Главная</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl is-selected" data-has-children="true">
+		
+
+			
+	
+	<a href="index.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="forums">Форумы</a>
+
+
+			<a data-xf-key="2" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="newPosts">Новые сообщения</a>
+
+	
+
+					
+						
+	
+	
+	<a href="search.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="searchForums">Поиск сообщений</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="new.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="whatsNew">Что нового?</a>
+
+
+			<a data-xf-key="3" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="whatsNewPosts">Новые сообщения</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="whatsNewProfilePosts">Новые сообщения профилей</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="latestActivity">Последняя активность</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="members.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="members">Пользователи</a>
+
+
+			<a data-xf-key="4" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="members.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="currentVisitors">Текущие посетители</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="newProfilePosts">Новые сообщения профилей</a>
+
+	
+
+					
+						
+	
+	
+	<a href="search.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="searchProfilePosts">Поиск сообщений профилей</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="rules.html" class="p-navEl-link " data-nav-id="rules">Правила форума</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="shop.html" class="p-navEl-link " data-nav-id="shop">Магазин Форума</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+		</ul>
+	</nav>
+
+</div>
+
+
+
+
+
+<div class="offCanvasMenu offCanvasMenu--nav js-headerOffCanvasMenu" data-menu="menu" aria-hidden="true" data-ocm-builder="navigation">
+	<div class="offCanvasMenu-backdrop" data-menu-close="true"></div>
+	<div class="offCanvasMenu-content">
+		<div class="offCanvasMenu-header">
+			Меню
+			<a class="offCanvasMenu-closer" data-menu-close="true" role="button" tabindex="0" aria-label="Закрыть"></a>
+		</div>
+		
+			<div class="p-offCanvasRegisterLink">
+				<div class="offCanvasMenu-linkHolder">
+					<a href="login.html" class="offCanvasMenu-link" data-menu-close="true">
+						Вход
+					</a>
+				</div>
+				<hr class="offCanvasMenu-separator">
+				
+					<div class="offCanvasMenu-linkHolder">
+						<a href="register.html" class="offCanvasMenu-link" data-menu-close="true">
+							Регистрация
+						</a>
+					</div>
+					<hr class="offCanvasMenu-separator">
+				
+			</div>
+		
+		<div class="js-offCanvasNavTarget"></div>
+		<div class="offCanvasMenu-installBanner js-installPromptContainer" style="display: none;" data-xf-init="install-prompt">
+			<div class="offCanvasMenu-installBanner-header">Приложение</div>
+			<button type="button" class="js-installPromptButton button"><span class="button-text">Установить</span></button>
+		</div>
+	</div>
+</div>
+
+<div class="p-body">
+	<div class="p-body-header">
+		
+			<div class="p-body-header-content">
+				
+					
+						<div class="p-title ">
+						
+							
+								<h1 class="p-title-value">Real Forum | Форум</h1>
+							
+							
+								<div class="p-title-pageAction">
+									
+	
+		<a href="new.html" class="button button--icon button--icon--bolt"><span class="button-text">
+			Новые сообщения
+		</span></a>
+	
+	
+
+									
+								</div>
+							
+						
+						</div>
+					
+
+					
+				
+			</div>
+		
+
+		
+
+		
+	
+
+
+		
+	</div>
+	
+	<div class="p-body-inner">
+		<!--XF:EXTRA_OUTPUT-->
+		
+		
+		
+		
+
+		
+
+		
+
+		
+	
+
+		
+	
+
+
+		<div class="p-body-main p-body-main--withSidebar ">
+			
+			<div class="p-body-contentCol"></div>
+			
+				<div class="p-body-sidebarCol"></div>
+			
+			
+			
+
+			<div class="p-body-content is-active">
+				
+				<div class="p-body-pageContent">
+
+
+
+
+
+	
+
+
+
+
+	
+	
+	
+	
+	
+	
+		
+	
+	
+	
+
+
+	
+	
+
+
+
+
+
+
+
+
+
+	
+	
+		
+	
+	
+	
+		
+	<div class="block block--category block--category1">
+		<span class="u-anchorTarget" id="osnovnoj-razdel.1"></span>
+		<div class="block-container">
+			<h2 class="block-header">
+				
+				
+					<a href="index.html#osnovnoj-razdel.1">Основной Раздел</a>
+				
+				
+				
+				
+				
+					<span id="collapse-1" class="collapseTrigger collapseTrigger--block  is-active" title="Toggle Visibilty" data-xf-click="toggle" data-xf-init="toggle-storage" data-storage-type="cookie" data-target=".block--category1 .block-body" data-storage-key="_node-1"></span>
+				
+			</h2>
+			
+			
+	
+			
+				<div class="block-body block-body--collapsible  is-active">
+			
+				
+	
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id2 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-2.html" data-shortcut="node-description">Новости и инфомация</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id3 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-3.html" data-shortcut="node-description">Технический Раздел</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-156.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Архив
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-30.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Информация для игроков
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id4 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-4.html" data-shortcut="node-description">Предложение по улучшению</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-27.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Предложения, принятые к реализации
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-28.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Реализованные предложения
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-29.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Отклоненные предложения
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-136.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Общий раздел улучшений
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+	<div class="node node--id137 node--depth2 node--link node--read">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true"><i></i></span>
+			<div class="node-main js-nodeMain">
+				
+				<h3 class="node-title">
+					 <a href="https://t.me/Rea1Russia" target="_blank" rel="noopener" data-shortcut="node-description">Официальное сообщество Telegram</a>
+				</h3>
+				
+
+				
+					<div class="node-meta">
+						
+	
+	
+
+					</div>
+				
+
+				
+			</div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+	<div class="node node--id22 node--depth2 node--link node--read">
+		<div class="node-body">
+			<span class="node-icon" aria-hidden="true"><i></i></span>
+			<div class="node-main js-nodeMain">
+				
+				<h3 class="node-title">
+					 <a href="https://t.me/Rea1Russia" target="_blank" rel="noopener" data-shortcut="node-description">Официальное сообщество Telegram</a>
+				</h3>
+				
+
+				
+					<div class="node-meta">
+						
+	
+	
+
+					</div>
+				
+
+				
+			</div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+
+			</div>
+		</div>
+	</div>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<div class="block block--category block--category6">
+		<span class="u-anchorTarget" id="igrovye-servera.6"></span>
+		<div class="block-container">
+			<h2 class="block-header">
+				
+				
+					<a href="index.html#igrovye-servera.6">Игровые сервера</a>
+				
+				
+				
+				
+				
+					<span id="collapse-6" class="collapseTrigger collapseTrigger--block  is-active" title="Toggle Visibilty" data-xf-click="toggle" data-xf-init="toggle-storage" data-storage-type="cookie" data-target=".block--category6 .block-body" data-storage-key="_node-6"></span>
+				
+			</h2>
+			
+			
+	
+			
+				<div class="block-body block-body--collapsible  is-active">
+			
+				
+	
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id7 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-7.html" data-shortcut="node-description">Раздел правил проекта</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-8.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Общие правила проекта
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-9.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Правила для государственных организаций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-10.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Правила для криминальных организаций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id37 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-37.html" data-shortcut="node-description">Жалобы на главную администрацию</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-39.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на главного администратора
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-40.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на заместителя главного администратора
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id38 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-38.html" data-shortcut="node-description">Заявление на пост Лидера и Администратора</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-41.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Сервер Real
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-188.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Лидеры
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-189.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Администраторы
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id11 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-11.html" data-shortcut="node-description">Сервер Real</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-46.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Государственные организации
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-48.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Правительство
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-49.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>ФСБ
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-146.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>ГИБДД
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-50.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>УМВД
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-51.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Армия
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-148.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>ФСИН
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-52.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Больница
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-53.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>СМИ
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-47.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Криминальные организации
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-54.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Арзамасская ОПГ
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-55.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Батыревская ОПГ
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-149.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Лыткаринское ОПГ
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-34.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-83.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на основную администрацию
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-151.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы с окончательным ответом
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-85.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на лидеров
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-153.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы с окончательным ответом
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-81.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на игроков
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-154.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы с окончательным ответом
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-84.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Обжалование наказаний
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-155.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Архив
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-56.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Лидерский раздел
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-57.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Общий раздел организаций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-58.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Раздел государственных организаций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-59.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Раздел криминальных организаций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-60.html" class="subNodeLink subNodeLink--forum">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Отчётность лидеров фракций
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-61.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Архив
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+
+			</div>
+		</div>
+	</div>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<div class="block block--category block--category14">
+		<span class="u-anchorTarget" id="prochee.14"></span>
+		<div class="block-container">
+			<h2 class="block-header">
+				
+				
+					<a href="index.html#prochee.14">Прочее</a>
+				
+				
+				
+				
+				
+					<span id="collapse-14" class="collapseTrigger collapseTrigger--block  is-active" title="Toggle Visibilty" data-xf-click="toggle" data-xf-init="toggle-storage" data-storage-type="cookie" data-target=".block--category14 .block-body" data-storage-key="_node-14"></span>
+				
+			</h2>
+			
+			
+	
+			
+				<div class="block-body block-body--collapsible  is-active">
+			
+				
+	
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id16 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-16.html" data-shortcut="node-description">Модерация Real Russia</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+		<div class="node-subNodeMenu">
+			<a class="menuTrigger" role="button" tabindex="0" aria-expanded="false" aria-haspopup="true">Подфорумы</a>
+			<div class="menu" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					<h4 class="menu-header">Подфорумы</h4>
+					<ol class="subNodeMenu">
+					
+						
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-129.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Форумная модерация
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-132.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на модерацию форума
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-133.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Форумные предупреждения
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-130.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Модерация Telegram
+		</a>
+		
+	
+		<ol>
+		
+			
+	
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-134.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на модерацию Telegram
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+		
+	
+	
+	
+		
+	<li>
+		<a href="forum-135.html" class="subNodeLink subNodeLink--forum ">
+			<i class="fa--xf far fa-comments subNodeLink-icon" aria-hidden="true"></i>Жалобы на пользователей Telegram
+		</a>
+		
+	
+
+	</li>
+
+	
+
+	
+
+		
+		</ol>
+	
+
+	</li>
+
+	
+
+	
+
+					
+					</ol>
+				</div>
+			</div>
+		</div>
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id17 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-17.html" data-shortcut="node-description">Медиа раздел Real Russia</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id19 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-19.html" data-shortcut="node-description">Форумный раздел</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+		
+	
+	
+	
+		
+	
+
+	<div class="node node--id18 node--depth2 node--forum node--read">
+		<div class="node-body">
+			
+				<span class="node-icon" aria-hidden="true">
+					<i class="fa--xf far fa-comments" aria-hidden="true"></i>
+				</span>
+			
+			<div class="node-main js-nodeMain">
+				
+
+				
+				<h3 class="node-title">
+					<a href="forum-18.html" data-shortcut="node-description">Помощь</a>
+					
+				</h3>
+				
+
+				<div class="node-meta">
+					
+						<div class="node-statsMeta">
+							
+								<dl class="pairs pairs--inline">
+									<dt>Темы</dt>
+									<dd>0</dd>
+								</dl>
+								<dl class="pairs pairs--inline">
+									<dt>Сообщения</dt>
+									<dd>0</dd>
+								</dl>
+							
+						</div>
+					
+
+					
+						
+	
+	
+
+					
+				</div>
+
+				
+
+				
+			</div>
+
+			
+				<div class="node-stats">
+					
+						<dl class="pairs pairs--rows">
+							<dt>Темы</dt>
+							<dd>0</dd>
+						</dl>
+						<dl class="pairs pairs--rows">
+							<dt>Сообщения</dt>
+							<dd>0</dd>
+						</dl>
+					
+				</div>
+			
+
+			<div class="node-extra"><span class="node-extra-placeholder">Нет сообщений</span></div>
+		</div>
+	</div>
+
+	
+
+
+	
+
+	
+
+			</div>
+		</div>
+	</div>
+
+	
+
+	
+
+
+	<div class="block">
+		<div class="block-container" data-widget-id="12" data-widget-key="userWidget" data-widget-definition="html">
+			
+			<div class="block-body block-row">
+				
+			</div>
+		</div>
+	</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+				
+			</div>
+
+			
+				<div class="p-body-sidebar is-active">
+					
+					
+					
+						<div class="block" data-widget-section="onlineNow" data-widget-id="6" data-widget-key="forum_overview_members_online" data-widget-definition="members_online">
+	<div class="block-container">
+		<h3 class="block-minorHeader"><a href="members.html">Пользователи онлайн</a></h3>
+		<div class="block-body"><div class="block-row block-row--minor">Сейчас на форуме нет ни одного пользователя.</div></div>
+		<div class="block-footer">
+			<span class="block-footer-counter">Всего: 0 (пользователей: 0, гостей: 0)</span>
+		</div>
+	</div>
+</div>
+
+	<div class="block" data-widget-id="7" data-widget-key="forum_overview_new_posts" data-widget-definition="new_posts">
+		<div class="block-container">
+			
+				<h3 class="block-minorHeader">
+					<a href="new.html" rel="nofollow">Последние сообщения</a>
+				</h3>
+				<ul class="block-body"><div class="block-row block-row--minor real-widget-empty">Сообщений пока нет.</div></ul>
+			
+		</div>
+	</div>
+
+
+	
+	
+
+
+	<div class="block" data-widget-id="8" data-widget-key="forum_overview_new_profile_posts" data-widget-definition="new_profile_posts" data-xf-init="lightbox">
+		<div class="block-container">
+			
+				<h3 class="block-minorHeader">
+					<a href="new.html" rel="nofollow">Сообщения профилей</a>
+				</h3>
+			
+			<div class="block-body js-replyNewMessageContainer"><div class="block-row block-row--minor real-widget-empty">Сообщений пока нет.</div></div>
+			
+		</div>
+	</div>
+
+<div class="forum-stats-widget-fox" data-widget-id="9" data-widget-key="forum_overview_forum_statistics" data-widget-definition="forum_statistics">
+	<div class="forum-stats-box">
+		<div class="forum-stats-cards">
+			
+			<div class="forum-stats-card">
+				<div class="forum-stats-icon-wrapper">
+					<i class="fas fa-comments"></i>
+				</div>
+				<div class="forum-stats-number">0</div>
+				<div class="forum-stats-label">Темы</div>
+			</div>
+			
+			<div class="forum-stats-card">
+				<div class="forum-stats-icon-wrapper">
+					<i class="fas fa-comment-dots"></i>
+				</div>
+				<div class="forum-stats-number">0</div>
+				<div class="forum-stats-label">Сообщения</div>
+			</div>
+
+			<div class="forum-stats-card">
+				<div class="forum-stats-icon-wrapper">
+					<i class="fas fa-users"></i>
+				</div>
+				<div class="forum-stats-number">0</div>
+				<div class="forum-stats-label">Пользователи</div>
+			</div>
+
+			<div class="forum-stats-card">
+				<div class="forum-stats-icon-wrapper">
+					<i class="fas fa-user-plus"></i>
+				</div>
+				<div class="forum-stats-number">—</div>
+				<div class="forum-stats-label">Новый пользователь</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+	<div class="block" data-widget-id="10" data-widget-key="forum_overview_share_page" data-widget-definition="share_page">
+		<div class="block-container">
+			<h3 class="block-minorHeader">Поделиться страницей</h3>
+			<div class="block-body block-row">
+				
+					
+
+	
+		
+
+		<div class="shareButtons shareButtons--iconic" data-xf-init="share-buttons" data-page-url="" data-page-title="" data-page-desc="" data-page-image="">
+			
+
+			<div class="shareButtons-buttons">
+				
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--facebook">
+							<i aria-hidden="true"></i>
+							<span>Facebook</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--twitter">
+							<svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" class=""><!--! Font Awesome Free 6.4.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2023 Fonticons, Inc. --><path d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z"></path></svg> <span>X (Twitter)</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--reddit">
+							<i aria-hidden="true"></i>
+							<span>Reddit</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--pinterest">
+							<i aria-hidden="true"></i>
+							<span>Pinterest</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--tumblr">
+							<i aria-hidden="true"></i>
+							<span>Tumblr</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--brand shareButtons-button--whatsApp">
+							<i aria-hidden="true"></i>
+							<span>WhatsApp</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--email">
+							<i aria-hidden="true"></i>
+							<span>Электронная почта</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--share is-hidden" data-title="" data-text="" data-url="" data-hide=".shareButtons-button:not(.shareButtons-button--share)">
+
+							<i aria-hidden="true"></i>
+							<span>Поделиться</span>
+						</a>
+					
+
+					
+						<a class="shareButtons-button shareButtons-button--link is-hidden" data-clipboard="{url}">
+							<i aria-hidden="true"></i>
+							<span>Ссылка</span>
+						</a>
+					
+				
+			</div>
+		</div>
+	
+
+				
+			</div>
+		</div>
+	</div>
+					
+					
+				</div>
+			
+		</div>
+
+		
+		
+	
+
+		
+	</div>
+	
+	
+
+	<footer class="p-footer" id="footer">
+		<div class="p-footer-inner">
+
+			<div class="p-footer-row">
+				<div class="p-footer-row-main">
+					<ul class="p-footer-linkList">
+						
+						
+
+						
+							<li><a href="terms.html">Условия и правила</a></li>
+						
+
+						
+							<li><a href="privacy.html">Политика конфиденциальности</a></li>
+						
+
+						
+							<li><a href="help.html">Помощь</a></li>
+						
+
+						
+							<li><a href="index.html">Главная</a></li>
+						
+
+						
+					</ul>
+				</div>
+
+				<div class="p-footer-row-opposite">
+					
+						<div class="p-footer-copyright">Real Forum · Форум проекта</div>
+					
+				</div>
+			</div>
+
+			
+		</div>
+	</footer>
+</div>
+
+</div> <!-- closing p-pageWrapper -->
+
+<div class="u-bottomFixer js-bottomFixTarget">
+	
+	
+		
+	
+		
+		
+		
+
+		<ul class="notices notices--bottom_fixer  js-notices" data-xf-init="notices" data-type="bottom_fixer" data-scroll-interval="6">
+
+			
+				
+	<li class="notice js-notice notice--primary notice--cookie" data-notice-id="-1" data-delay-duration="0" data-display-duration="0" data-auto-dismiss="0" data-visibility="">
+
+		
+		<div class="notice-container">
+			<span class="notice-icon"><i class="fa--xf far fa-info" aria-hidden="true"></i></span>
+			<div class="notice-content"><div class="u-alignCenter">Этот форум использует локальные настройки интерфейса.</div><div class="u-inputSpacer u-alignCenter"><button type="button" class="button--notice button button--icon button--icon--confirm" data-accept-local=""><span class="button-text">Принять</span></button> <a class="button--notice button" href="privacy.html"><span class="button-text">Узнать больше...</span></a></div></div>
+		</div>
+	</li>
+
+			
+		</ul>
+	
+
+	
+</div>
+
+
+	<div class="u-scrollButtons js-scrollButtons" data-trigger-type="up">
+		<a href="#top" class="button--scroll button"><span class="button-text"><i class="fad fa-arrow-up"></i><span class="u-srOnly">Сверху</span></span></a>
+		
+	</div>
+
+
+
+	
+	
+	
+	
+
+
+
+	
+
+	<form style="display:none" hidden="hidden" action="#">
+		<input type="text" name="_xfClientLoadTime" value="" id="_xfClientLoadTime" title="_xfClientLoadTime" tabindex="-1" autocomplete="off">
+	</form>
+
+	
+		
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

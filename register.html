@@ -1,0 +1,953 @@
+<!DOCTYPE html><html id="XF" lang="ru-RU" dir="LTR" data-app="public" data-template="register_form" data-container-key="" data-content-key="" data-logged-in="false" class="template-register_form has-js" data-run-jobs=""><head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+	
+	
+	
+
+	<title>Регистрация | Real Forum | Форум</title>
+
+	
+	
+		<meta name="theme-color" content="#0584fa">
+	
+
+	<meta name="apple-mobile-web-app-title" content="Real Forum | Форум">
+	
+		<link rel="apple-touch-icon" href="assets/logo-bear.png">
+	
+	
+	
+		<meta name="robots" content="noindex">
+	
+
+	
+		
+	
+	
+	<meta property="og:site_name" content="Real Forum | Форум">
+
+
+	
+	
+		
+	
+	
+	<meta property="og:type" content="website">
+
+
+	
+	
+		
+	
+	
+	
+		<meta property="og:title" content="Регистрация">
+		<meta property="twitter:title" content="Регистрация">
+	
+
+
+	
+	
+	
+		
+	
+	
+	
+
+
+	
+	
+		
+	
+	
+	
+		<meta property="og:image" content="assets/logo-bear.png">
+		<meta property="twitter:image" content="assets/logo-bear.png">
+		<meta property="twitter:card" content="summary">
+	
+
+
+	
+
+	
+	
+
+	
+
+
+	<link rel="preload" href="assets/017-fa-regular-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+	<link rel="preload" href="assets/019-fa-solid-900.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+
+<link rel="preload" href="assets/021-fa-brands-400.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+	<link rel="stylesheet" href="assets/000-forum.css">
+	
+	
+		<link rel="preconnect" href="https://fonts.gstatic.com">
+		<link href="assets/poppins.css" rel="stylesheet">
+	
+
+	<link rel="stylesheet" href="assets/001-forum.css">
+
+	
+		
+	
+
+
+	
+		<link rel="icon" type="image/png" href="assets/logo-bear.png" sizes="32x32">
+	
+	
+<link rel="stylesheet" href="assets/002-winter.css"><link rel="stylesheet" href="forum-local.css"><script src="forum-sections.js" defer=""></script><script src="forum-local.js" defer=""></script><script src="assets/003-winter.js" defer=""></script><link rel="stylesheet" href="forum-app.css?v=a7364d8707b7"><script src="forum-app.js?v=a7364d8707b7" defer=""></script></head>
+<body data-template="register_form">
+
+<div class="p-pageWrapper" id="top">
+	
+
+
+
+
+
+<div class="p-sideNav">
+
+	<nav class="p-nav">
+		<button type="button" class="button--plain p-nav-menuTrigger button" data-xf-click="off-canvas" data-menu=".js-headerOffCanvasMenu" tabindex="0" aria-label="Меню"><span class="button-text">
+			<i aria-hidden="true"></i>
+		</span></button>
+
+		
+			<div class="p-header-logo p-header-logo--image">
+				<a href="index.html">
+					<span class="west-brand"><img src="assets/logo-bear.png" width="56" height="56" alt="Real Forum"><span class="west-brand-copy"><strong>REAL<span>FORUM</span></strong><small>ФОРУМ ПРОЕКТА</small></span></span>
+				</a>
+			</div>
+		
+
+		
+
+		<div class="p-nav-opposite">
+			<div class="p-navgroup p-account p-navgroup--guest">
+				
+					
+						<a href="login.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--logIn">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">Вход</span>
+						</a>
+					
+					<div class="menu menu--structural menu--medium" data-menu="menu" data-nav-id="userLogin" aria-hidden="true" data-href="/index.php?login/"></div>
+					
+						<a href="register.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--register">
+							<i aria-hidden="true"></i>
+							<span class="p-navgroup-linkText">Регистрация</span>
+						</a>
+					
+				
+			</div>
+
+			<div class="p-navgroup p-discovery">
+				<a href="new.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--whatsnew" aria-label="Что нового?" title="Что нового?">
+					<i aria-hidden="true"></i>
+					<span class="p-navgroup-linkText">Что нового?</span>
+				</a>
+
+				
+					<a href="search.html" class="p-navgroup-link p-navgroup-link--iconic p-navgroup-link--search" data-xf-key="/" aria-label="Поиск" aria-expanded="false" aria-haspopup="true" title="Поиск">
+						<i aria-hidden="true"></i>
+						<span class="p-navgroup-linkText">Поиск</span>
+					</a>
+					<div class="menu menu--structural menu--wide" data-menu="menu" aria-hidden="true">
+						<form action="#" class="menu-content">
+
+							<h3 class="menu-header">Поиск</h3>
+							
+							<div class="menu-row">
+								
+									<input type="text" class="input" name="keywords" placeholder="Поиск..." aria-label="Поиск" data-menu-autofocus="true" autocomplete="off">
+								
+							</div>
+
+							
+							<div class="menu-row">
+								<label class="iconic"><input type="checkbox" name="c[title_only]" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Искать только в заголовках</span></label>
+
+							</div>
+							
+							<div class="menu-row">
+								<div class="inputGroup">
+									<span class="inputGroup-text" id="ctrl_search_menu_by_member">От:</span>
+									<input type="text" class="input" name="c[users]" data-xf-init="auto-complete" placeholder="Пользователь" aria-labelledby="ctrl_search_menu_by_member" autocomplete="off">
+								</div>
+							</div>
+							<div class="menu-footer">
+								<span class="menu-footer-controls">
+									<button type="submit" class="button--primary button button--icon button--icon--search"><span class="button-text">Поиск</span></button>
+									<a href="search.html" class="button"><span class="button-text">Расширенный поиск...</span></a>
+								</span>
+							</div>
+
+							
+						</form>
+					</div>
+				
+			</div>
+		</div>
+		
+		
+				
+
+				
+					<div class="p-search">
+						
+							<form action="#">
+								<div class="p-search-container">
+									<input type="text" class="input input--search" name="keywords" placeholder="Поиск..." aria-label="Поиск" data-menu-autofocus="true" autocomplete="off">
+									<div class="p-search-icon"><i class="fa--xf far fa-search" aria-hidden="true"></i></div>
+								</div>
+
+								<div class="p-search-menu">
+									<div class="menu-content">
+										
+										
+										<div class="menu-row">
+											<label class="iconic"><input type="checkbox" name="c[title_only]" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Искать только в заголовках</span></label>
+
+										</div>
+										
+										<div class="menu-row">
+											<div class="inputGroup">
+												<span class="inputGroup-text" id="ctrl_search_menu_by_member">От:</span>
+												<input type="text" class="input" name="c[users]" data-xf-init="auto-complete" placeholder="Пользователь" aria-labelledby="ctrl_search_menu_by_member" autocomplete="off">
+											</div>
+										</div>
+										<div class="menu-footer">
+											<span class="menu-footer-controls">
+												<button type="submit" class="button--primary button button--icon button--icon--search"><span class="button-text">Поиск</span></button>
+												<a href="search.html" class="button"><span class="button-text">Расширенный поиск...</span></a>
+											</span>
+										</div>
+									</div>
+
+								</div>
+
+								
+
+							</form>
+						
+
+					</div>
+				
+			
+
+		<h2 class="p-sideNav--title">Навигация</h2>
+		<ul class="p-nav-list js-offCanvasNavSource">
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="index.html" class="p-navEl-link " data-nav-id="home">Главная</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="index.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="forums">Форумы</a>
+
+
+			<a data-xf-key="2" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="newPosts">Новые сообщения</a>
+
+	
+
+					
+						
+	
+	
+	<a href="search.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="searchForums">Поиск сообщений</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="new.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="whatsNew">Что нового?</a>
+
+
+			<a data-xf-key="3" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="whatsNewPosts">Новые сообщения</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="whatsNewProfilePosts">Новые сообщения профилей</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="latestActivity">Последняя активность</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl " data-has-children="true">
+		
+
+			
+	
+	<a href="members.html" class="p-navEl-link p-navEl-link--splitMenu " data-nav-id="members">Пользователи</a>
+
+
+			<a data-xf-key="4" data-menu-pos-ref="< .p-navEl" class="p-navEl-splitTrigger" role="button" tabindex="0" aria-label="Toggle expanded" aria-expanded="false" aria-haspopup="true"></a>
+
+		
+		
+			<div class="menu menu--structural" data-menu="menu" aria-hidden="true">
+				<div class="menu-content">
+					
+						
+	
+	
+	<a href="members.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="currentVisitors">Текущие посетители</a>
+
+	
+
+					
+						
+	
+	
+	<a href="new.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " rel="nofollow" data-nav-id="newProfilePosts">Новые сообщения профилей</a>
+
+	
+
+					
+						
+	
+	
+	<a href="search.html" class="menu-linkRow u-indentDepth0 js-offCanvasCopy " data-nav-id="searchProfilePosts">Поиск сообщений профилей</a>
+
+	
+
+					
+				</div>
+			</div>
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="rules.html" class="p-navEl-link " data-nav-id="rules">Правила форума</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+				<li>
+					
+	<div class="p-navEl ">
+		
+
+			
+	
+	<a href="shop.html" class="p-navEl-link " data-nav-id="shop">Магазин Форума</a>
+
+
+			
+
+		
+		
+	</div>
+
+				</li>
+			
+		</ul>
+	</nav>
+
+</div>
+
+
+
+
+
+<div class="offCanvasMenu offCanvasMenu--nav js-headerOffCanvasMenu" data-menu="menu" aria-hidden="true" data-ocm-builder="navigation">
+	<div class="offCanvasMenu-backdrop" data-menu-close="true"></div>
+	<div class="offCanvasMenu-content">
+		<div class="offCanvasMenu-header">
+			Меню
+			<a class="offCanvasMenu-closer" data-menu-close="true" role="button" tabindex="0" aria-label="Закрыть"></a>
+		</div>
+		
+			<div class="p-offCanvasRegisterLink">
+				<div class="offCanvasMenu-linkHolder">
+					<a href="login.html" class="offCanvasMenu-link" data-menu-close="true">
+						Вход
+					</a>
+				</div>
+				<hr class="offCanvasMenu-separator">
+				
+					<div class="offCanvasMenu-linkHolder">
+						<a href="register.html" class="offCanvasMenu-link" data-menu-close="true">
+							Регистрация
+						</a>
+					</div>
+					<hr class="offCanvasMenu-separator">
+				
+			</div>
+		
+		<div class="js-offCanvasNavTarget"></div>
+		<div class="offCanvasMenu-installBanner js-installPromptContainer" style="display: none;" data-xf-init="install-prompt">
+			<div class="offCanvasMenu-installBanner-header">Приложение</div>
+			<button type="button" class="js-installPromptButton button"><span class="button-text">Установить</span></button>
+		</div>
+	</div>
+</div>
+
+<div class="p-body">
+	<div class="p-body-header">
+		
+			<div class="p-body-header-content">
+				
+					
+						<div class="p-title ">
+						
+							
+								<h1 class="p-title-value">Регистрация</h1>
+							
+							
+						
+						</div>
+					
+
+					
+				
+			</div>
+		
+
+		
+
+		
+	
+
+
+		
+	</div>
+	
+	<div class="p-body-inner">
+		<!--XF:EXTRA_OUTPUT-->
+		
+		
+		
+		
+
+		
+
+		
+
+		
+	
+
+		
+	
+
+
+		<div class="p-body-main  ">
+			
+			<div class="p-body-contentCol"></div>
+			
+			
+			
+
+			<div class="p-body-content is-active">
+				
+				<div class="p-body-pageContent">
+
+
+
+
+
+
+
+
+
+
+			<form action="#" class="block">
+				
+				
+
+	<div class="block-container">
+		<div class="block-body">
+
+			
+			
+			<dl class="formRow formRow--limited formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-3-1797993968">Имя пользователя</label></div>
+				</dt>
+				<dd>
+					<input type="text" class="input" name="username" autocomplete="off" maxlength="50" id="_xfUid-3-1797993968">
+					<div class="formRow-explain">Пожалуйста, оставьте это поле пустым.</div>
+				</dd>
+			</dl>
+		
+
+			
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-4-1797993968">Имя пользователя</label>
+					<dfn class="formRow-hint">Обязательно</dfn></div>
+				</dt>
+				<dd>
+					<input type="text" class="input" data-xf-init="input-validator" name="0c53b01c46f57fd5d8a860b6f971b684f6937682" autocomplete="off" required="required" maxlength="25" id="_xfUid-4-1797993968"><div class="inputValidationError js-validationError"></div>
+					<div class="formRow-explain">Это имя будет отображаться в Ваших сообщениях. Вы можете использовать любое имя, какое пожелаете.</div>
+				</dd>
+			</dl>
+		
+
+
+			
+			
+
+			
+
+	
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-5-1797993968">Электронная почта</label>
+					<dfn class="formRow-hint">Обязательно</dfn></div>
+				</dt>
+				<dd>
+					<input type="email" class="input" name="3d26bf415c604da1f26f9f86fe4221dd000fcde3" autocomplete="off" required="required" maxlength="120" id="_xfUid-5-1797993968">
+				</dd>
+			</dl>
+		
+
+
+			
+			
+				
+			<dl class="formRow formRow--limited formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-1-1797993968">Электронная почта</label></div>
+				</dt>
+				<dd>
+					<input type="email" class="input" name="email" autocomplete="off" maxlength="120" id="_xfUid-1-1797993968">
+					<div class="formRow-explain">Пожалуйста, оставьте это поле пустым.</div>
+				</dd>
+			</dl>
+		
+			
+
+			
+			
+				
+			<dl class="formRow formRow--limited formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-2-1797993968">Пароль</label></div>
+				</dt>
+				<dd>
+					<input type="password" class="input" name="password" autocomplete="off" id="_xfUid-2-1797993968"  placeholder="Минимум 10 символов">
+					<div class="formRow-explain">Пожалуйста, оставьте это поле пустым.</div>
+				</dd>
+			</dl>
+		
+			
+
+			
+			<dl class="formRow formRow--input">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" for="_xfUid-6-1797993968">Пароль</label>
+					<dfn class="formRow-hint">Обязательно</dfn></div>
+				</dt>
+				<dd>
+					
+	
+
+
+
+
+<div data-xf-init="password-strength password-hide-show" data-show-text="Показать" data-hide-text="Скрыть">
+	
+		<div class="inputGroup inputGroup--joined">
+			
+	<input type="password" name="41aced065741af5dbc7eec0fa4d08ef56fe5a773" value="" class="input js-password input--passwordHideShow" autocomplete="off" required="required" checkstrength="true" id="_xfUid-6-1797993968"  placeholder="Минимум 10 символов">
+
+			
+			<div class="inputGroup-text">
+				<label class="iconic iconic--hideShow js-hideShowContainer"><input type="checkbox" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Показать</span></label>
+
+			</div>
+		</div>
+	
+
+	
+		<meter min="0" max="100" class="meterBar js-strengthMeter" low="40" high="80" optimum="100"></meter>
+		<span class="js-strengthText meterBarLabel">Необходимо указать пароль.</span>
+		
+	
+</div>
+				</dd>
+			</dl>
+		
+
+			
+	
+
+
+			
+
+	
+
+
+			
+	
+
+	
+		
+			
+			
+
+			
+			<dl class="formRow formRow--customField" data-field="server_choise">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label" id="_xfUid-7-1797993968">Игровой сервер</label>
+					<dfn class="formRow-hint">Обязательно</dfn></div>
+				</dt>
+				<dd>
+					
+
+				
+
+	
+			<ul class="field_server_choise listColumns inputChoices" required="required" role="group" aria-labelledby="_xfUid-7-1797993968">
+				<li class="inputChoices-choice"><label class="iconic"><input type="checkbox" name="custom_fields[server_choise][]" value="server_choise1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Real</span></label></li>
+
+			</ul>
+		
+
+			
+				</dd>
+			</dl>
+		
+		
+	
+
+
+
+			
+			<dl class="formRow" context="xf_register">
+				<dt>
+					<div class="formRow-labelWrapper">
+					<label class="formRow-label">Проверка</label>
+					<dfn class="formRow-hint">Обязательно</dfn></div>
+				</dt>
+				<dd>
+					<div data-xf-init="h-captcha" data-sitekey="f1592dee-67b6-4670-9062-649933011aa2" data-theme="dark" data-invisible=""></div>
+				</dd>
+			</dl>
+		
+
+			
+
+	
+
+
+			
+	
+		
+			<dl class="formRow">
+				<dt>
+					<div class="formRow-labelWrapper"></div>
+				</dt>
+				<dd>
+					<label class="iconic"><input type="checkbox" name="accept" value="1" required="required" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label">Я согласен(на) с <a href="terms.html">условиями</a> и <a href="privacy.html">политикой конфиденциальности</a>.</span></label>
+
+				</dd>
+			</dl>
+		
+	
+
+			
+			<dl class="formRow">
+				<dt>
+					<div class="formRow-labelWrapper"></div>
+				</dt>
+				<dd>
+					
+			<ul class="inputChoices" required="required">
+				<li class="inputChoices-choice"><label class="iconic"><input type="checkbox" name="extra_agreement[]" value="1" autocomplete="off"><i aria-hidden="true"></i><span class="iconic-label"><span>Я ознакомлен(а) с <a href="#" rel="noopener noreferrer" data-local-unavailable="">правилами форума</a></span></span></label></li>
+
+			</ul>
+		
+				</dd>
+			</dl>
+		
+		</div>
+		
+	
+			<dl class="formRow formSubmitRow">
+				<dt></dt>
+				<dd>
+					<div class="formSubmitRow-main">
+						<div class="formSubmitRow-bar"></div>
+						<div class="formSubmitRow-controls">
+				<button type="submit" class="button--primary button" id="js-signUpButton"><span class="button-text">
+			
+				<span id="js-regTimer" data-timer-complete="Регистрация">
+					(Пожалуйста, подождите <span id="js-regTimerCount">10</span> сек.)
+				</span>
+			
+		</span></button></div>
+					</div>
+				</dd>
+			</dl>
+		
+
+	</div>
+
+	
+	
+
+				
+			</form>
+		</div>
+				
+			</div>
+
+			
+		</div>
+
+		
+		
+	
+
+		
+	</div>
+	
+	
+
+	<footer class="p-footer" id="footer">
+		<div class="p-footer-inner">
+
+			<div class="p-footer-row">
+				<div class="p-footer-row-main">
+					<ul class="p-footer-linkList">
+						
+						
+
+						
+							<li><a href="terms.html">Условия и правила</a></li>
+						
+
+						
+							<li><a href="privacy.html">Политика конфиденциальности</a></li>
+						
+
+						
+							<li><a href="help.html">Помощь</a></li>
+						
+
+						
+							<li><a href="index.html">Главная</a></li>
+						
+
+						
+					</ul>
+				</div>
+
+				<div class="p-footer-row-opposite">
+					
+						<div class="p-footer-copyright">Real Forum · Форум проекта</div>
+					
+				</div>
+			</div>
+
+			
+		</div>
+	</footer>
+</div>
+
+</div> <!-- closing p-pageWrapper -->
+
+<div class="u-bottomFixer js-bottomFixTarget">
+	
+	
+		
+	
+		
+		
+		
+
+		<ul class="notices notices--bottom_fixer  js-notices" data-xf-init="notices" data-type="bottom_fixer" data-scroll-interval="6">
+
+			
+				
+	<li class="notice js-notice notice--primary notice--cookie" data-notice-id="-1" data-delay-duration="0" data-display-duration="0" data-auto-dismiss="0" data-visibility="">
+
+		
+		<div class="notice-container">
+			<span class="notice-icon"><i class="fa--xf far fa-info" aria-hidden="true"></i></span>
+			<div class="notice-content"><div class="u-alignCenter">Этот форум использует локальные настройки интерфейса.</div><div class="u-inputSpacer u-alignCenter"><button type="button" class="button--notice button button--icon button--icon--confirm" data-accept-local=""><span class="button-text">Принять</span></button> <a class="button--notice button" href="privacy.html"><span class="button-text">Узнать больше...</span></a></div></div>
+		</div>
+	</li>
+
+			
+		</ul>
+	
+
+	
+</div>
+
+
+	<div class="u-scrollButtons js-scrollButtons" data-trigger-type="up">
+		<a href="#top" class="button--scroll button"><span class="button-text"><i class="fad fa-arrow-up"></i><span class="u-srOnly">Сверху</span></span></a>
+		
+	</div>
+
+
+
+	
+	
+	
+	
+
+
+
+
+
+	
+
+	<form style="display:none" hidden="hidden" action="#">
+		<input type="text" name="_xfClientLoadTime" value="" id="_xfClientLoadTime" title="_xfClientLoadTime" tabindex="-1" autocomplete="off">
+	</form>
+
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  var btn=document.getElementById('js-signUpButton');
+  var box=document.getElementById('js-regTimer');
+  var countEl=document.getElementById('js-regTimerCount')||(box&&box.querySelector('span'));
+  var left=10;
+  if(!btn||!box)return;
+  btn.disabled=true;
+  document.querySelectorAll('input.js-password, input[type="password"]').forEach(function(i){i.disabled=false;i.readOnly=false;});
+  var t=setInterval(function(){
+    left--;
+    if(countEl)countEl.textContent=String(Math.max(left,0));
+    if(left<=0){
+      clearInterval(t);
+      box.textContent=box.getAttribute('data-timer-complete')||'Регистрация';
+      btn.disabled=false;
+    }
+  },1000);
+})();
+</script>
+
+</body></html>
